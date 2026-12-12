@@ -27,7 +27,7 @@ k8s/
 # 1. Create secrets (required before deploy)
 kubectl create secret generic high-command-postgres-credentials \
   --from-literal=username=highcommand \
-  --from-literal=password='$(openssl rand -base64 32)' \
+  --from-literal=password="$(openssl rand -base64 32)" \
   -n high-command
 
 kubectl create secret generic high-command-api-secrets \
