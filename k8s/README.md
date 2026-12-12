@@ -20,7 +20,7 @@ Traffic flow: **Cloudflare Tunnel** → **Envoy Gateway** → **HTTPRoute** → 
 - `gateway.yaml`, `gatewayclass.yaml`, `gateway-certificate.yaml` - Envoy Gateway
 - `gateway-tunnel-service.yaml` - Alias for Cloudflare Tunnel → Gateway
 - `cloudflared-tunnel-deployment.yaml` - Cloudflare Tunnel pod
-- `mcp-service.yaml`, `mcp-referencegrant.yaml`, `referencegrant.yaml` - MCP routing
+- `mcp-service.yaml`, `mcp-referencegrant.yaml` - MCP routing
 
 See `CLOUDFLARE_TUNNEL.md` for tunnel setup.
 
@@ -62,6 +62,11 @@ Deploy all resources:
 ```bash
 kubectl apply -f k8s/
 ```
+
+Both colors pin an explicit image tag. To release: set the new tag on the color the Service
+is **not** selecting, `kubectl apply` that deployment, check its pods, then switch the Service.
+The other color keeps the previous tag as the rollback target (switch the selector back).
+Currently green runs `v0.29` (active) and blue runs `v0.23` (rollback).
 
 Switch between blue/green by updating the service selector in `ui-service.yaml`:
 
