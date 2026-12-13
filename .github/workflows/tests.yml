@@ -15,8 +15,8 @@ jobs:
     strategy:
       matrix:
         node-version:
-        - 18.x
         - 20.x
+        - 22.x
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -34,7 +34,7 @@ jobs:
       run: npm run build -- --mode lib
       continue-on-error: true
     - name: Check TypeScript compilation
-      run: tsc --noEmit
+      run: npx tsc --noEmit
     - name: Run tests
       run: npm test -- --run
       continue-on-error: true
