@@ -31,7 +31,7 @@ jobs:
       run: npm run build -- --mode lib
       continue-on-error: true
     - name: Check TypeScript compilation
-      run: tsc --noEmit
+      run: npm run typecheck
     - name: Run tests
       run: npm test -- --run
       continue-on-error: true
