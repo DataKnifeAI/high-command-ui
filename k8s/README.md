@@ -28,12 +28,12 @@ See `CLOUDFLARE_TUNNEL.md` for tunnel setup.
 
 **No secrets are stored in these files.**
 
-**API secrets** (required): `database-url` and optionally `claude-api-key`:
+**API secrets** (required): `database-url` and optionally `openrouter-api-key`:
 
 ```bash
 kubectl create secret generic high-command-api-secrets \
   --from-literal=database-url='postgresql://user:password@high-command-postgres-rw.high-command.svc.cluster.local:5432/highcommand' \
-  --from-literal=claude-api-key='sk-ant-api03-...' \
+  --from-literal=openrouter-api-key='your-openrouter-key' \
   -n high-command
 ```
 
@@ -53,7 +53,7 @@ Current environment variables:
 - `NODE_ENV=production`
 - `PORT=3000`
 
-For build-time variables (e.g., `VITE_CLAUDE_API_KEY`), they must be set during the Docker build process, not at runtime.
+Inference keys stay on the API (`OPENROUTER_API_KEY`). Do not bake `VITE_` keys into the SPA.
 
 ## Deployment
 

@@ -1,22 +1,24 @@
 // API Service for High Command MCP Server
 // This service handles communication with the High Command backend
 
-import { ClaudeService } from './claude'
+import { LlmService } from './llm'
 
 interface ApiConfig {
   claudeEnabled?: boolean
+  llmEnabled?: boolean
+  model?: string | null
 }
 
 class HighCommandAPI {
   private baseUrl: string = '/api' // Use local proxy
   private mcpUrl: string = '/mcp' // Use local proxy
-  private claudeService: ClaudeService
+  private llmService: LlmService
   private configCache: ApiConfig | null = null
 
   constructor() {
     console.log('API Server:', this.baseUrl)
     console.log('MCP Server:', this.mcpUrl)
-    this.claudeService = new ClaudeService()
+    this.llmService = new LlmService()
   }
 
   private async getConfig(): Promise<ApiConfig> {
@@ -41,20 +43,12 @@ class HighCommandAPI {
 
   async executeCommand(prompt: string): Promise<string> {
     try {
-      // Use Claude if: (1) we have a local API key, or (2) backend has key in secret
-      const claudeApiKey = import.meta.env.VITE_CLAUDE_API_KEY
       const config = await this.getConfig()
-      const backendHasClaude = config.claudeEnabled === true
-
-      if (claudeApiKey) {
-        return await this.claudeService.executeCommand(prompt)
-      }
-      if (backendHasClaude) {
-        return await this.claudeService.executeCommand(prompt, { useBackendKey: true })
+      if (config.llmEnabled) {
+        return await this.llmService.executeCommand(prompt)
       }
 
-      // Fallback: use keyword matching if no Claude available
-      console.warn('No Claude API key found (local or backend), using basic keyword matching')
+      console.warn('Backend LLM is not enabled, using basic keyword matching')
       return await this.executeCommandWithKeywordMatching(prompt)
     } catch (error) {
       console.error('Command error:', error)
