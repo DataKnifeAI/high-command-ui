@@ -50,4 +50,16 @@ describe('LlmService', () => {
 
     await expect(new LlmService().executeCommand('status')).rejects.toThrow(/OPENROUTER_API_KEY/)
   })
+
+  it('throws when the command body has no response string', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ model: 'deepseek/deepseek-v4.1-flash-1214' }),
+      })
+    )
+
+    await expect(new LlmService().executeCommand('status')).rejects.toThrow(/Invalid command response/)
+  })
 })

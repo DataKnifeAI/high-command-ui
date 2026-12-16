@@ -22,6 +22,9 @@ export class LlmService {
     }
 
     const data = await response.json()
+    if (typeof data?.response !== 'string') {
+      throw new Error('Invalid command response')
+    }
     return data.response
   }
 }

@@ -44,12 +44,6 @@ spec:
           value: "High Command"
         - name: HELLDIVERS_API_CONTACT
           value: "lee@fullmetal.dev"
-        - name: CLAUDE_API_KEY
-          valueFrom:
-            secretKeyRef:
-              name: high-command-api-secrets
-              key: claude-api-key
-              optional: true
         - name: OPENROUTER_API_KEY
           valueFrom:
             secretKeyRef:

@@ -33,7 +33,7 @@ See `CLOUDFLARE_TUNNEL.md` for tunnel setup.
 ```bash
 kubectl create secret generic high-command-api-secrets \
   --from-literal=database-url='postgresql://user:password@high-command-postgres-rw.high-command.svc.cluster.local:5432/highcommand' \
-  --from-literal=openrouter-api-key='your-openrouter-key' \
+  --from-literal=openrouter-api-key='' \
   -n high-command
 ```
 
