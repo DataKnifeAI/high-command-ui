@@ -27,10 +27,10 @@ jobs:
       github.event.issue.pull_request.url != null
     uses: DataKnifeAI/github-workflows/.github/workflows/sayagaki-review.yml@main
     secrets:
-      SAYAGAKI_API_TOKEN: ${ secrets.SAYAGAKI_API_TOKEN }
-      SAYAGAKI_GH_APP_PRIVATE_KEY: ${ secrets.SAYAGAKI_GH_APP_PRIVATE_KEY }
+      SAYAGAKI_API_TOKEN: ${{ secrets.SAYAGAKI_API_TOKEN }}
+      SAYAGAKI_GH_APP_PRIVATE_KEY: ${{ secrets.SAYAGAKI_GH_APP_PRIVATE_KEY }}
     with:
-      runner: ${ vars.SAYAGAKI_RUNNER || 'dkai-nprd' }
-      sayagaki_ref: ${ vars.SAYAGAKI_REF || 'main' }
+      runner: ${{ vars.SAYAGAKI_RUNNER || 'dkai-nprd' }}
+      sayagaki_ref: ${{ vars.SAYAGAKI_REF || 'main' }}
       review_drafts: true
       wait_for: test-and-build (18.x), test-and-build (20.x)
