@@ -171,14 +171,12 @@ npm run test:coverage      # Generate coverage report
 ```
 
 **Test files:**
-- `src/test/api.test.ts` - High Command API service tests
-- `src/test/claude.test.ts` - Claude AI service tests
-- `src/test/ChatInterface.test.tsx` - Chat component tests
-- `src/test/DataDisplay.test.tsx` - Data display component tests
+- `src/test/placeholder.test.ts` - Vitest smoke
+- `src/test/llm.test.ts` - `/api/command` client (no browser key)
 
 **Test coverage includes:**
 - ✅ API service methods and error handling
-- ✅ Claude service integration and tool management
+- ✅ LLM command client (no browser inference key)
 - ✅ Component rendering and user interactions
 - ✅ Message submission and keyboard handling
 - ✅ Loading states and error boundaries
@@ -240,30 +238,11 @@ Tests are configured to run on Chromium, Firefox, and WebKit browsers via Playwr
 
 ## AI Integration
 
-### Claude Haiku 4.5
-
-High Command UI integrates **Claude Haiku 4.5** for advanced natural language processing and tactical decision support. Claude analyzes user queries and leverages MCP (Model Context Protocol) tools to:
-
-- **Query Intelligence** - Understand complex strategic queries and commands
-- **Context Awareness** - Maintain conversation history for multi-turn interactions
-- **Tool Integration** - Automatically select and execute appropriate MCP tools:
-  - `get_war_status` - Retrieve current campaign status
-  - `get_planets` - Query planetary data
-  - `get_campaign_info` - Fetch campaign details
-  - `get_factions` - Get faction information
-  - `get_biomes` - Retrieve biome data
-  - `get_statistics` - Obtain game statistics
-
-**Configuration:**
-- Set `VITE_CLAUDE_API_KEY` environment variable with your Anthropic API key
-- Claude is automatically enabled when the API key is present
-- Falls back to keyword matching if no API key is configured
-
-**System Prompt Features:**
-- ✨ Formatted responses using Markdown (no table pipes)
-- 📊 Clear data presentation with headers and bullet points
-- 🎯 Tactical decision support for Hell Divers 2 command
-- 🚀 Optimized for fast inference with Haiku model
+Chat commands go to `POST /api/command` on High Command API. The API holds
+`OPENROUTER_API_KEY` and runs the MCP tool loop with
+`deepseek/deepseek-v4.1-flash-1214` (override with `HIGH_COMMAND_MODEL`).
+The SPA never receives an inference key. If `llmEnabled` is false on
+`GET /api/config`, the UI falls back to keyword matching.
 
 ## License
 

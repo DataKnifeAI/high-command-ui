@@ -44,12 +44,18 @@ spec:
           value: "High Command"
         - name: HELLDIVERS_API_CONTACT
           value: "lee@fullmetal.dev"
-        - name: CLAUDE_API_KEY
+        - name: OPENROUTER_API_KEY
           valueFrom:
             secretKeyRef:
               name: high-command-api-secrets
-              key: claude-api-key
+              key: openrouter-api-key
               optional: true
+        - name: OPENAI_BASE_URL
+          value: "https://openrouter.ai/api/v1"
+        - name: HIGH_COMMAND_MODEL
+          value: "deepseek/deepseek-v4.1-flash-1214"
+        - name: MCP_BASE_URL
+          value: "http://high-command-mcp.mcp-servers.svc.cluster.local:8000"
         ports:
         - name: http
           containerPort: 5000
