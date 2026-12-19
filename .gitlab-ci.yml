@@ -67,9 +67,6 @@ deploy:
   stage: deploy
   # alpine/k8s: shell + base64 + kubectl. Bitnami/Broadcom locked public pulls.
   image: harbor.dataknife.net/dockerhub/alpine/k8s:1.36.6
-  # Catalog gitlab/publish.yml defines job `publish` (stage: build).
-  needs:
-    - job: publish
   variables:
     KUBECONFIG: /tmp/kubeconfig
     GIT_STRATEGY: none
