@@ -54,6 +54,8 @@ spec:
           value: "https://openrouter.ai/api/v1"
         - name: HIGH_COMMAND_MODEL
           value: "deepseek/deepseek-v4.1-flash-1214"
+        - name: HIGH_COMMAND_FALLBACK_MODEL
+          value: "qwen/qwen4-35b-a3b"
         - name: MCP_BASE_URL
           value: "http://high-command-mcp.mcp-servers.svc.cluster.local:8000"
         ports:

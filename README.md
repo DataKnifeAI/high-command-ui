@@ -243,7 +243,8 @@ Tests are configured to run on Chromium, Firefox, and WebKit browsers via Playwr
 
 Chat commands go to `POST /api/command` on High Command API. The API holds
 `OPENROUTER_API_KEY` and runs the MCP tool loop with
-`deepseek/deepseek-v4.1-flash-1214` (override with `HIGH_COMMAND_MODEL`).
+`deepseek/deepseek-v4.1-flash-1214` (override with `HIGH_COMMAND_MODEL`;
+fallback `HIGH_COMMAND_FALLBACK_MODEL`, default `qwen/qwen4-35b-a3b`).
 The SPA never receives an inference key. If `llmEnabled` is false on
 `GET /api/config`, the UI falls back to keyword matching.
 
