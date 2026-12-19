@@ -54,12 +54,13 @@ jobs:
         echo "- dist/ directory built with Node ${{ matrix.node-version }}" >> $GITHUB_STEP_SUMMARY
   push-to-gitlab:
     name: Push to GitLab
-    uses: DataKnifeAI/github-workflows/.github/workflows/reusable-gitlab-mirror-push.yml@main
+    uses: DataKnifeAI/sunobe/.github/workflows/mirror.yml@main
     needs:
     - test-and-build
     if: >-
       always() && needs.test-and-build.result == 'success' &&
       github.event_name == 'push' && github.ref == 'refs/heads/main'
-    secrets: inherit
+    secrets:
+      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
     with:
       gitlab_mirror_path: dk-raas/dkai/high-command/high-command-ui
